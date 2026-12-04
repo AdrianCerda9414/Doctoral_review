@@ -360,8 +360,7 @@ details.para-toggle summary{cursor:pointer;color:var(--ink-muted);}
       <select id="cfg-provider" onchange="onProviderChange()">
         <optgroup label="Gratuitos (cuenta sin tarjeta)">
           <option value="groq">Groq (Llama 3.3 70B)</option>
-          <option value="gemini">Google AI Studio (Gemini 2.5 Flash)</option>
-          <option value="openrouter">OpenRouter (enrutador :free)</option>
+<option value="gemini">Google AI Studio (Gemini 3.5 Flash-Lite)</option>          <option value="openrouter">OpenRouter (enrutador :free)</option>
           <option value="zai">GLM (Z.ai)</option>
         </optgroup>
         <optgroup label="Locales (sin clave ni internet)">
@@ -403,7 +402,7 @@ details.para-toggle summary{cursor:pointer;color:var(--ink-muted);}
     <summary>¿Cómo consigo una clave gratuita? / ¿Cómo uso Ollama?</summary>
     <table>
       <tr><th>Proveedor</th><th>Cómo empezar gratis</th></tr>
-      <tr><td>Google AI Studio</td><td>Entra a <span class="ref">aistudio.google.com</span> → <b>Get API key</b>. Modelo: <span class="ref">gemini-2.5-flash</span>. Si tu cuenta no lo tiene disponible, usa <span class="ref">gemini-2.5-flash-lite</span>.</td></tr>
+      <tr><td>Google AI Studio</td><td>Entra a <span class="ref">aistudio.google.com</span> → <b>Get API key</b>. Modelo: <span class="ref">gemini-3.5-flash-lite</span>. Si tu cuenta no lo tiene disponible, usa <span class="ref">gemini-2.5-flash-lite</span>.</td></tr>
       <tr><td>Groq</td><td>Entra a <span class="ref">console.groq.com</span> → <b>API Keys → Create API Key</b>.</td></tr>
       <tr><td>OpenRouter</td><td>Cuenta en <span class="ref">openrouter.ai</span> → <b>Keys</b>. El modelo <span class="ref">openrouter/free</span> elige uno gratuito disponible.</td></tr>
       <tr><td>Ollama (sin internet)</td><td>Instala <span class="ref">ollama.com</span> y ejecuta <span class="ref">ollama pull qwen2.5:7b</span>. Windows: <span class="ref">set OLLAMA_ORIGINS=* && ollama serve</span>.</td></tr>
@@ -1333,7 +1332,13 @@ function renderDeterministicResults(){
    ============================================================ */
 const API_DEFAULTS = {
   groq:      {endpoint:'https://api.groq.com/openai/v1/chat/completions', model:'llama-3.3-70b-versatile', local:false, keyHint:'Clave gratuita de console.groq.com → API Keys', json:true},
-  gemini:    {endpoint:'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent', model:'gemini-2.5-flash', local:false, keyHint:'Clave gratuita de aistudio.google.com → Get API key', json:true},
+  g gemini: {
+    endpoint:'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
+    model:'gemini-3.5-flash-lite',
+    local:false,
+    keyHint:'Clave gratuita de aistudio.google.com → Get API key',
+    json:true
+  },
   openrouter:{endpoint:'https://openrouter.ai/api/v1/chat/completions', model:'openrouter/free', local:false, keyHint:'Clave gratuita de openrouter.ai → Keys', json:false},
   zai:       {endpoint:'https://api.z.ai/api/paas/v4/chat/completions', model:'glm-4.6', local:false, keyHint:'Clave de z.ai', json:false},
   ollama:    {endpoint:'http://localhost:11434/v1/chat/completions', model:'qwen2.5:7b', local:true, keyHint:'No necesaria para Ollama', json:false},
