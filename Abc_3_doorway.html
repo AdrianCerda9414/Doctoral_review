@@ -1332,13 +1332,13 @@ function renderDeterministicResults(){
    ============================================================ */
 const API_DEFAULTS = {
   groq:      {endpoint:'https://api.groq.com/openai/v1/chat/completions', model:'llama-3.3-70b-versatile', local:false, keyHint:'Clave gratuita de console.groq.com → API Keys', json:true},
-  g gemini: {
-    endpoint:'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
-    model:'gemini-3.5-flash-lite',
-    local:false,
-    keyHint:'Clave gratuita de aistudio.google.com → Get API key',
-    json:true
-  },
+  gemini: {
+  endpoint:'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
+  model:'gemini-3.5-flash-lite',
+  local:false,
+  keyHint:'Clave gratuita de aistudio.google.com → Get API key',
+  json:true
+},
   openrouter:{endpoint:'https://openrouter.ai/api/v1/chat/completions', model:'openrouter/free', local:false, keyHint:'Clave gratuita de openrouter.ai → Keys', json:false},
   zai:       {endpoint:'https://api.z.ai/api/paas/v4/chat/completions', model:'glm-4.6', local:false, keyHint:'Clave de z.ai', json:false},
   ollama:    {endpoint:'http://localhost:11434/v1/chat/completions', model:'qwen2.5:7b', local:true, keyHint:'No necesaria para Ollama', json:false},
